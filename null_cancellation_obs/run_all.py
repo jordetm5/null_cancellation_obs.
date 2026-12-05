@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-"""Ejecuta en orden toda la cadena de verificación y genera la Tabla I y la Fig. 1."""
 import subprocess
 import sys
 

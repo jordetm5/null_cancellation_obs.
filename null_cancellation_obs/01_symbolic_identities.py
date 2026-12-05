@@ -1,12 +1,4 @@
 #!/usr/bin/env python3
-"""
-01_symbolic_identities.py
-Verificación simbólica exacta (SymPy) de:
-  1. Cancelación nula T_{mu nu} T^{mu nu} = T = 0 para fotones reales (s=1) de polarización arbitraria.
-  2. Cancelación exacta de términos 1/f en Schwarzschild (3+1) para modos puramente salientes (s=0, 1).
-  3. Razón de promedio de fase 48/40 = 6/5 entre fotones (Delta T = 0) y escalares (beta = alpha/4).
-  4. Reducción angular bilocal M(r_H, r_H) = (1/8) \int_0^2 dx x^5 K_L(r_H x) y límite L >> r_H (4/3 K_L(0)).
-"""
 import sympy as sp
 
 

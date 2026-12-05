@@ -1,13 +1,4 @@
 #!/usr/bin/env python3
-"""
-02_table1_schwarzschild.py
-Reproduce la Tabla I completa para escalares (s=0, l=0..5, w0=2.7 T_H)
-y fotones reales (s=1, l=1..5, w=2*pi T_H = 6.28 T_H) en Schwarzschild (3+1):
-  - Transmisión de cuerpo gris T_l
-  - Canal puramente saliente s_out
-  - Evolución exacta PDE doble-nula (sigma_u = 6 r_H) s_full
-  - Techo en el stretched horizon (f_min = l_P^2 / 4 r_H^2, beta = alpha/4) s_ceil
-"""
 import numpy as np
 from scipy.integrate import solve_ivp, quad
 from scipy.special import lpmv, lambertw
@@ -89,7 +80,6 @@ def scalar_invariant_times_f(du, dv, B, C, f):
 
 
 def photon_invariant_times_f(du, dv, W, f):
-    """Expresión exacta manifiestamente cancelada de f * (Delta T_{ab} Delta T^{ab}) para s=1."""
     Re_uv = np.real(np.conj(du) * dv)
     Re_uW = np.real(np.conj(du) * W)
     Re_vW = np.real(np.conj(dv) * W)
@@ -103,10 +93,6 @@ def photon_invariant_times_f(du, dv, W, f):
 
 def solve_double_null_pde(s, l, omega, sigma_u=SIGMA_U, h=0.25,
                           u_min=-36.0, u_max=36.0, v_min=-36.0, v_max=80.0):
-    """
-    Esquema doble-nulo de 2o orden (Gundlach-Price-Pullin) para 4 d_u d_v phi + V_l^{(s)}(r) phi = 0.
-    Devuelve s_full en unidades adimensionales.
-    """
     u = np.arange(u_min, u_max + h / 2.0, h)
     v = np.arange(v_min, v_max + h / 2.0, h)
     Nu, Nv = len(u), len(v)
@@ -141,7 +127,7 @@ def solve_double_null_pde(s, l, omega, sigma_u=SIGMA_U, h=0.25,
     J_mat, I_mat = np.meshgrid(np.arange(Nv - 1), np.arange(Nu - 1))
     r_mat = r_vals[J_mat - I_mat + (Nu - 1)]
     f_mat = f_vals[J_mat - I_mat + (Nu - 1)]
-    dV_nof = 0.5 * h**2 * (r_mat**2)  # dt dr r^2 / f = (1/2) du dv r^2
+    dV_nof = 0.5 * h**2 * (r_mat**2)  
 
     mu_pts, mu_wts = np.polynomial.legendre.leggauss(16)
     integral_4d = 0.0
@@ -167,14 +153,12 @@ def solve_double_null_pde(s, l, omega, sigma_u=SIGMA_U, h=0.25,
 
 
 def compute_s_out(s, l, omega, sigma_u=SIGMA_U):
-    """Integral analítica exacta del canal puramente saliente (sin barrera de potencial, dv = 0)."""
+    
     if s == 1:
         S_l = angular_factor(0, l)
         int_psi4 = 1.0 / (4.0 * omega**2 * np.sqrt(2.0 * np.pi) * sigma_u)
         return PREF_UL * 4.0 * (1.0 / 5.0) * (S_l / (4.0 * np.pi)) * (l * (l + 1)) ** 2 * int_psi4
 
-    # Para escalares (s=0), se integra sobre u y r = 1/z en (1, inf) con dv = 0
-    # (en el caso de pulso térmico de ancho efectivo sigma_eff = pi ~ 1/(4 T_H) o sigma_u = 6 r_H)
     N0_sq = 1.0 / (2.0 * omega * np.sqrt(np.pi) * sigma_u)
     int_F4 = (N0_sq**2) * np.sqrt(np.pi / 2.0) * sigma_u
     int_u2_F4 = (N0_sq**2) * (sigma_u**2 / 4.0) * np.sqrt(np.pi / 2.0) * sigma_u

@@ -1,10 +1,5 @@
 #!/usr/bin/env python3
-"""
-03_smeared_kernels_fig1.py
-Calcula las curvas de exclusión para núcleos suavizados espacialmente (Ec. S18)
-con cierre experimental LPF + 87Rb + 87Sr + Advanced LIGO, y genera la Fig. 1
-(fig1_master_exclusion.pdf / .png).
-"""
+
 import os
 import numpy as np
 import matplotlib.pyplot as plt
